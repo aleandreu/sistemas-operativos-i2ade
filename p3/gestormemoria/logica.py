@@ -1,7 +1,5 @@
-# ---------- 1. MODELO ----------
-
-TAM_MEMORIA = 2000   # memoria total
-UNIDAD = 100         # unidad mínima de asignación
+TAM_MEMORIA = 2000 # memoria total
+UNIDAD = 100 # unidad mínima de asignación
 
 
 def redondear(cantidad):
@@ -15,28 +13,24 @@ class Proceso:
     def __init__(self, nombre, llegada, memoria_pedida, ejecucion):
         self.nombre = nombre
         self.llegada = llegada
-        self.memoria = redondear(memoria_pedida)   # lo que ocupa de verdad
+        self.memoria = redondear(memoria_pedida) # lo que ocupa de verdad
         self.ejecucion = ejecucion
-        self.entrada = None   # instante en que entra en memoria
-        self.salida = None    # instante en que termina
-
+        self.entrada = None # instante en que entra en memoria
+        self.salida = None # instante en que termina
 
 class Particion:
     def __init__(self, inicio, tamano, proceso=None):
         self.inicio = inicio
         self.tamano = tamano
-        self.proceso = proceso   # None = hueco
-
-
-# ---------- 2. ENTRADA ----------
+        self.proceso = proceso # None = hueco
 
 def leer_procesos(ruta):
     # cada línea del fichero: nombre llegada memoria ejecucion
     procesos = []
-    with open(ruta, encoding="utf-8-sig") as f:   # utf-8-sig por si el fichero trae BOM
+    with open(ruta, encoding="utf-8-sig") as f:
         for linea in f:
             campos = linea.split()
-            if len(campos) == 0:   # línea en blanco
+            if len(campos) == 0: # línea en blanco
                 continue
             if len(campos) != 4:
                 raise ValueError("Línea mal formada: " + linea.strip())
