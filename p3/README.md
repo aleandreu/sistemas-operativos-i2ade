@@ -4,26 +4,26 @@ En este directorio se realizara la practica 3.
 Memoria total: 2000. Unidad mínima de asignación: 100 (lo que pide cada proceso
 se redondea hacia arriba: 195 pasa a 200).
 
-## Uso
-```
-python gestormemoria.py              # menú: peor hueco / mejor hueco
-python gestormemoria.py otro.txt     # con otro fichero de procesos
-```
+## Contenido
+- `gestormemoria/`: código fuente en Python
+- `Memoria Práctica 3 - Alejandro Andreu.pdf` y `.docx`: memoria
+- `esperado_peor.txt`, `esperado_mejor.txt`: resultados calculados a mano en Excel
+- `doc/Práctica3.pdf`: enunciado
 
-Entrada (una línea por proceso): `<Proceso> <Instante_llegada> <Memoria_requerida> <Tiempo_de_ejecución>`
+## Cómo ejecutarlo
+Requisitos: Python 3.8 o superior y tkinter.
 
-Salida (consola y `particiones.txt`): una línea por cada entrada o salida de un proceso:
+    cd gestormemoria
+    python gestormemoria.py
 
-```
-20 [0 OS 200] [200 P1 300] [500 hueco 1500]
-```
+Menú: 1) peor hueco, 2) mejor hueco, 0) salir. Al elegir un algoritmo se muestra el log
+por consola, se guarda en `particiones.txt` y se abre una ventana con la tabla de la memoria.
+Se puede pasar otro fichero de procesos: `python gestormemoria.py otro.txt`
 
-Cada corchete es `[dirección_inicio estado tamaño]`; el estado es el nombre del proceso o `hueco`.
-
-## Ficheros
-
+## Ficheros del código
 | Fichero | Papel |
 |---|---|
 | `gestormemoria.py` | Programa principal: menú |
-| `logica.py` | Toda la lógica: modelo, entrada, gestor, algoritmos, simulador y salida |
+| `logica.py` | Lógica: modelo, entrada, gestor, algoritmos, simulador y salida |
+| `gui.py` | Interfaz gráfica: tabla con la memoria en cada paso |
 | `datos/SO.txt` | Fichero de procesos de la práctica |
