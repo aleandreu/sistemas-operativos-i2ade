@@ -1,12 +1,10 @@
 # gui.py - interfaz gráfica con tkinter: muestra la memoria en una tabla
 import tkinter as tk
-
 from logica import ESTRATEGIAS, NOMBRES, TAM_MEMORIA, UNIDAD, leer_procesos, simular
 
 COLORES = {"OS": "#595959", "P1": "#5B9BD5", "PE1": "#ED7D31", "P2": "#70AD47", "PE2": "#FFC000",
            "P3": "#7030A0", "P4": "#C00000", "P5": "#00B0F0", "P6": "#FF66CC"}
 OSCUROS = ["OS", "P3", "P4"]   # sobre estos colores el texto va en blanco
-
 
 def iniciar(archivo, algoritmo):
     procesos = leer_procesos(archivo)

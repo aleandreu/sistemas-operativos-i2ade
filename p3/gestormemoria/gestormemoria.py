@@ -1,10 +1,6 @@
 # gestormemoria.py - programa principal (menú por consola)
-# Uso: python gestormemoria.py [fichero]     (por defecto datos/SO.txt)
 import sys
-
-from logica import (ESTRATEGIAS, NOMBRES, escribir_particiones, leer_procesos, lineas_log,
-                    simular)
-
+from logica import (ESTRATEGIAS, NOMBRES, escribir_particiones, leer_procesos, lineas_log, simular)
 
 def ejecutar(archivo, algoritmo):
     procesos = leer_procesos(archivo)
@@ -14,8 +10,7 @@ def ejecutar(archivo, algoritmo):
         print(linea)
     escribir_particiones("particiones.txt", pasos)
     print("Resultado guardado en particiones.txt")
-    abrir_gui(archivo, algoritmo)   # después del log se abre la interfaz gráfica
-
+    abrir_gui(archivo, algoritmo) # después del log se abre la interfaz gráfica
 
 def abrir_gui(archivo, algoritmo):
     try:
@@ -23,7 +18,6 @@ def abrir_gui(archivo, algoritmo):
         iniciar(archivo, algoritmo)
     except Exception as error:
         print("No se pudo abrir la interfaz gráfica:", error)
-
 
 def main():
     archivo = "datos/SO.txt"
@@ -47,7 +41,6 @@ def main():
                 print("Opción no válida")
         except (OSError, ValueError) as error:
             print("Error:", error)
-
 
 if __name__ == "__main__":
     main()

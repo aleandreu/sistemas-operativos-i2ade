@@ -1,13 +1,12 @@
+# logica.py - implementación de ambos algoritmos: peor hueco y mejor hueco
 TAM_MEMORIA = 2000 # memoria total
 UNIDAD = 100 # unidad mínima de asignación
-
 
 def redondear(cantidad):
     # sube al siguiente múltiplo de UNIDAD (195 -> 200, 3450 -> 3500)
     if cantidad % UNIDAD == 0:
         return cantidad
     return (cantidad // UNIDAD + 1) * UNIDAD
-
 
 class Proceso:
     def __init__(self, nombre, llegada, memoria_pedida, ejecucion):
@@ -44,8 +43,8 @@ def leer_procesos(ruta):
 
 class GestorMemoria:
     def __init__(self, estrategia):
-        self.estrategia = estrategia                      # función que elige el hueco
-        self.particiones = [Particion(0, TAM_MEMORIA)]    # al principio, un solo hueco
+        self.estrategia = estrategia # función que elige el hueco
+        self.particiones = [Particion(0, TAM_MEMORIA)] # al principio, un solo hueco
 
     def huecos(self):
         return [p for p in self.particiones if p.proceso is None]
@@ -65,7 +64,7 @@ class GestorMemoria:
         posicion = self.particiones.index(hueco)
         resto = hueco.tamano - proceso.memoria
         self.particiones[posicion] = Particion(hueco.inicio, proceso.memoria, proceso)
-        if resto > 0:   # lo que sobra queda como un hueco más pequeño
+        if resto > 0: # lo que sobra queda como un hueco más pequeño
             self.particiones.insert(posicion + 1, Particion(hueco.inicio + proceso.memoria, resto))
         proceso.entrada = instante
         proceso.salida = instante + proceso.ejecucion
@@ -124,7 +123,6 @@ class Paso:
         self.proceso = proceso
         self.estado = estado
 
-
 def simular(procesos, estrategia):
     gestor = GestorMemoria(estrategia)
     pendientes = []
@@ -170,7 +168,6 @@ def simular(procesos, estrategia):
     return pasos
 
 def formatear_linea(instante, estado):
-    # ejemplo: 20 [0 OS 200] [200 P1 300] [500 hueco 1500]
     linea = str(instante)
     for inicio, nombre, tamano in estado:
         if nombre is None:
@@ -178,11 +175,9 @@ def formatear_linea(instante, estado):
         linea += " [" + str(inicio) + " " + nombre + " " + str(tamano) + "]"
     return linea
 
-
 def lineas_log(pasos):
     # una línea por cada entrada o salida de un proceso
     return [formatear_linea(p.instante, p.estado) for p in pasos]
-
 
 def escribir_particiones(ruta, pasos):
     with open(ruta, "w", encoding="utf-8") as f:
